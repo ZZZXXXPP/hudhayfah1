@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUDHAYFAH | THE ELITE INTERFACE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;400;700;900&family=Montserrat:wght@100;400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --accent: #7000ff;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 50%, #0a0a1a 0%, #050505 100%);
+        }
+
+        /* خلفية جزيئية متحركة */
+        #bg-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; filter: blur(100px); opacity: 0.5;
+        }
+
+        .blob {
+            position: absolute; width: 500px; height: 500px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 50%; opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        /* الهيدر العائم */
+        header {
+            position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px;
+            padding: 20px 40px; border-radius: 100px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(20px); border: var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.5s;
+        }
+
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: 5px; font-size: 1.2rem; }
+        .logo span { color: var(--primary); }
+
+        /* القسم الرئيسي */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; perspective: 1000px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 8rem); font-weight: 900;
+            line-height: 0.9; margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 30%, #444);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem; letter-spacing: 3px; color: var(--primary);
+            text-transform: uppercase; font-weight: 300;
+        }
+
+        /* قسم التعريف (أسئلة وأجوبة بأسلوب مودرن) */
+        section { padding: 150px 10%; }
+        
+        .section-title {
+            font-size: 4rem; font-weight: 900; margin-bottom: 80px;
+            text-align: center; opacity: 0.1; position: absolute;
+            left: 0; width: 100%; pointer-events: none;
+        }
+
+        .about-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin-top: 50px;
+        }
+
+        .qa-box {
+            background: var(--glass); padding: 50px; border-radius: 30px;
+            border: var(--border); transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative; overflow: hidden;
+        }
+        
+        .qa-box:hover {
+            transform: translateY(-20px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .qa-box h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.5rem; }
+        .qa-box p { color: #aaa; line-height: 1.8; font-size: 1.1rem; }
+
+        /* الترسانة التقنية والشهادات */
+        .cert-card {
+            background: #000; padding: 40px; border-radius: 20px;
+            border-left: 5px solid var(--accent); transition: 0.4s;
+            margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .cert-card:hover { transform: scale(1.02); background: #0a0a0a; border-left-color: var(--primary); }
+        .cert-info h4 { font-size: 1.8rem; font-family: 'Montserrat'; }
+        .cert-info span { color: #555; font-size: 0.9rem; }
+
+        /* الترسانة (Skills) */
+        .skills-belt {
+            display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;
+        }
+        .skill-tag {
+            padding: 15px 30px; background: #fff; color: #000;
+            border-radius: 100px; font-weight: 900; font-size: 0.8rem;
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .skill-tag:hover { background: var(--primary); transform: rotate(-3deg); }
+
+        /* الفوتر */
+        footer {
+            padding: 100px 10%; text-align: center; border-top: var(--border);
+        }
+        .social-link {
+            font-size: 2rem; color: #fff; margin: 0 20px; transition: 0.4s;
+        }
+        .social-link:hover { color: var(--primary); filter: drop-shadow(0 0 10px var(--primary)); }
+
+        /* تحريك الظهور */
+        .reveal { opacity: 0; transform: translateY(50px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg-canvas">
+        <div class="blob"></div>
+        <div class="blob" style="right:0; bottom:0; animation-delay: -5s; background: var(--accent);"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">HUDHAYFAH <span>KHALIL</span></div>
+        <div style="font-weight: 100; font-size: 0.8rem; letter-spacing: 2px;">PREMIUM PORTFOLIO</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="reveal">باحث أمني ومطور برمجيات</p>
+            <h1 class="reveal">THE FUTURE<br>OF CYBER</h1>
+            <div class="reveal" style="margin-top: 30px;">
+                <i class="fab fa-linux" style="font-size: 2rem; margin: 0 10px;"></i>
+                <i class="fab fa-python" style="font-size: 2rem; margin: 0 10px;"></i>
+                <i class="fas fa-shield-halved" style="font-size: 2rem; margin: 0 10px;"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="identity">
+        <h2 class="section-title">IDENTITY</h2>
+        <div class="about-grid">
+            <div class="qa-box reveal">
+                <h3>من أنا؟</h3>
+                <p>أنا حذيفة خليل، مبرمج ومتحمس للأمن السيبراني وباحث عن الثغرات التقنية.</p>
+            </div>
+            <div class="qa-box reveal" style="transition-delay: 0.2s;">
+                <h3>قصتي؟</h3>
+                <p>من مدينة الموصل العريقة، بدأت رحلتي في استكشاف أسرار البرمجة، واليوم أسعى لحماية الفضاء الرقمي العالمي بحلول مبتكرة.</p>
+            </div>
+            <div class="qa-box reveal" style="transition-delay: 0.4s;">
+                <h3>هدفي؟</h3>
+                <p>أن أكون رائداً عالمياً في الأمن السيبراني، أترك أثراً إيجابياً وأحمي البنية التحتية للمستقبل الرقمي.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="arsenal">
+        <h2 class="section-title">ARSENAL</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="cert-card reveal">
+                <div class="cert-info">
+                    <h4>CPTS</h4>
+                    <span>Penetration Testing Specialist</span>
+                </div>
+                <i class="fas fa-bolt" style="color: var(--primary);"></i>
+            </div>
+            <div class="cert-card reveal">
+                <div class="cert-info">
+                    <h4>CBBH</h4>
+                    <span>Bug Bounty Hunter</span>
+                </div>
+                <i class="fas fa-bug" style="color: var(--accent);"></i>
+            </div>
+            <div class="cert-card reveal">
+                <div class="cert-info">
+                    <h4>eJPT | CPPT</h4>
+                    <span>Professional Penetration Tester</span>
+                </div>
+                <i class="fas fa-shield" style="color: #fff;"></i>
+            </div>
+            <div class="cert-card reveal">
+                <div class="cert-info">
+                    <h4>eCDFP</h4>
+                    <span>Digital Forensics Professional</span>
+                </div>
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+            </div>
+        </div>
+
+        <div class="skills-belt reveal" style="margin-top: 80px;">
+            <div class="skill-tag">Arch Linux</div>
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">Web Security</div>
+            <div class="skill-tag">AI Analysis</div>
+            <div class="skill-tag">Reverse Engineering</div>
+            <div class="skill-tag">Networking</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="reveal">
+            <h2 style="font-size: 3rem; margin-bottom: 30px;">دعنا نصنع شيئاً آمناً</h2>
+            <div style="margin-bottom: 40px;">
+                <a href="https://www.instagram.com/ir.iez" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/hudhayfah-khalil-9a382a343" class="social-link"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="opacity: 0.3; font-family: 'Montserrat';">© 2026 HUDHAYFAH KHALIL. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثير ظهور العناصر عند التمرير
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // حركة الهيدر عند التمرير
+        window.onscroll = () => {
+            const header = document.getElementById('header');
+            if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+                header.style.top = '10px';
+                header.style.width = '100%';
+                header.style.borderRadius = '0';
+                header.style.background = 'rgba(0,0,0,0.9)';
+            } else {
+                header.style.top = '30px';
+                header.style.width = '90%';
+                header.style.borderRadius = '100px';
+                header.style.background = 'rgba(255, 255, 255, 0.01)';
+            }
+        };
+    </script>
+</body>
+</html>
